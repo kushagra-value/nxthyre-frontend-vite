@@ -10,6 +10,8 @@ export interface V1SearchFilters {
     max?: number;
   };
   jobIds?: number[];
+  stage?: string[];
+  rounds?: string[];
   noticePeriod?: {
     selected?: string[];
     minDays?: number;
