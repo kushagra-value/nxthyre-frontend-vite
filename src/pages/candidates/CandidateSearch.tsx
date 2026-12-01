@@ -115,46 +115,20 @@ const StatCard = ({ title, value, change, changeText, icon: Icon }: any) => (
   </div>
 );
 
-// ── Source filter options ──
-const SOURCE_OPTIONS = [
-  {
-    value: "Naukbot",
-    label: "Naukbot",
-    logo: (
-      <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M9.5 19C14.7469 19 19 14.7469 19 9.5C19 4.25308 14.7469 0 9.5 0C4.25308 0 0 4.25308 0 9.5C0 14.7469 4.25308 19 9.5 19Z" fill="#0F47F2" />
-        <path d="M12.3542 13.0156L12.3347 13.9803L12.2714 16.762V16.8692C7.57498 12.8013 6.77113 11.8123 6.63472 11.5103V11.5005C6.61523 11.442 6.61036 11.3836 6.62011 11.3251C6.62011 11.3056 6.62985 11.2813 6.63472 11.2618C6.63472 11.2423 6.64446 11.2277 6.64934 11.2082C6.69805 11.0767 6.77113 10.95 6.8637 10.8428C6.92703 10.76 7.00011 10.682 7.07318 10.609C7.23395 10.4482 7.40934 10.302 7.58959 10.1656C7.68216 10.0974 7.77472 10.0292 7.87703 9.96102C8.0719 9.82948 8.28139 9.69794 8.50062 9.56641C10.1911 11.14 12.3298 12.9962 12.3591 13.0205L12.3542 13.0156Z" fill="url(#paint0_linear_4468_2998)" />
-        <path d="M12.4185 3.88768L12.399 4.8523L12.3893 5.32974L12.3698 6.28948L12.3601 6.77179L12.3406 7.7364C12.3065 7.75102 10.1629 8.57922 8.51135 9.56332C8.29212 9.69486 8.08263 9.8264 7.88776 9.95794C7.79032 10.0261 7.69289 10.0944 7.60032 10.1626C7.4152 10.299 7.24468 10.4451 7.08391 10.6059C7.01084 10.679 6.93776 10.7569 6.87443 10.8397C6.7234 11.0297 6.63571 11.2149 6.62109 11.3902L6.64058 10.5864V10.4549V10.411L6.6552 9.90435L6.68443 8.90076L6.69904 8.40871L6.72827 7.41486C7.0693 6.02153 11.8631 4.10204 12.4283 3.88281L12.4185 3.88768Z" fill="white" />
-        <path d="M7.99389 4.94871C8.77337 4.94871 9.40183 4.31538 9.40183 3.54076C9.40183 2.76615 8.7685 2.13281 7.99389 2.13281C7.21927 2.13281 6.58594 2.76615 6.58594 3.54076C6.58594 4.31538 7.21927 4.94871 7.99389 4.94871Z" fill="white" />
-        <defs>
-          <linearGradient id="paint0_linear_4468_2998" x1="11.3847" y1="14.4772" x2="5.81139" y2="8.05128" gradientUnits="userSpaceOnUse">
-            <stop stopColor="white" />
-            <stop offset="1" stopColor="#B1B1B1" />
-          </linearGradient>
-        </defs>
-      </svg>
-    ),
-  },
-  {
-    value: "Naukri",
-    label: "Naukri",
-    logo: (
-      <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M9.5 19C14.7469 19 19 14.7469 19 9.5C19 4.25308 14.7469 0 9.5 0C4.25308 0 0 4.25308 0 9.5C0 14.7469 4.25308 19 9.5 19Z" fill="#4285F4" />
-        <path d="M7.99389 4.94871C8.77337 4.94871 9.40183 4.31538 9.40183 3.54076C9.40183 2.76615 8.7685 2.13281 7.99389 2.13281C7.21927 2.13281 6.58594 2.76615 6.58594 3.54076C6.58594 4.31538 7.21927 4.94871 7.99389 4.94871Z" fill="white" />
-      </svg>
-    ),
-  },
-  {
-    value: "Manual Upload",
-    label: "Manual Upload",
-    logo: (
-      <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="9.5" cy="9.5" r="9.5" fill="#10B981" />
-        <path d="M9.5 5.5v8M5.5 9.5h8" stroke="white" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-    ),
-  },
+// ── Round / Stage filter options ──
+export const STAGE_OPTIONS = [
+  { value: "Shortlisted", label: "Shortlisted", subLabel: "Screening" },
+  { value: "L1 Round", label: "L1 Round", subLabel: "Technical / First Round" },
+  { value: "L2 Round", label: "L2 Round", subLabel: "Advanced / Second Round" },
+  { value: "L3 Round", label: "L3 Round", subLabel: "Interview Round" },
+  { value: "Technical Round", label: "Technical Round", subLabel: "Interview Round" },
+  { value: "Managerial Round", label: "Managerial Round", subLabel: "Interview Round" },
+  { value: "HR Round", label: "HR Round", subLabel: "Interview Round" },
+  { value: "Client Round", label: "Client Round", subLabel: "Client Evaluation" },
+  { value: "Final Round", label: "Final Round", subLabel: "Final Interview" },
+  { value: "Offer Sent", label: "Offer Sent", subLabel: "Post Interview" },
+  { value: "Hired", label: "Hired", subLabel: "Completed / Joined" },
+  { value: "Archives", label: "Archives", subLabel: "Archived / Rejected" },
 ];
 
 // ── Sort config ──
@@ -636,9 +610,23 @@ function buildSearchRequest(
     }
   }
 
-  // Source
-  if (filters.source.length > 0) {
-    apiFilters.source = filters.source;
+  // Round / Stage
+  if (filters.stage && filters.stage.length > 0) {
+    const stageValues = new Set<string>();
+    const stageSlugs = new Set<string>();
+    filters.stage.forEach((s) => {
+      stageValues.add(s);
+      stageSlugs.add(s.toLowerCase().replace(/\s+/g, '-'));
+      if (s === "L1 Round") { stageValues.add("L1"); stageSlugs.add("l1"); stageSlugs.add("l1-round"); }
+      if (s === "L2 Round") { stageValues.add("L2"); stageSlugs.add("l2"); stageSlugs.add("l2-round"); }
+      if (s === "L3 Round") { stageValues.add("L3"); stageSlugs.add("l3"); stageSlugs.add("l3-round"); }
+      if (s === "HR Round") { stageValues.add("HR"); stageSlugs.add("hr"); stageSlugs.add("hr-round"); }
+      if (s === "Hired") { stageValues.add("hired"); stageValues.add("Selected"); stageSlugs.add("hired"); }
+      if (s === "Shortlisted") { stageValues.add("shortlisted"); stageSlugs.add("shortlisted"); }
+    });
+    apiFilters.stage = Array.from(stageValues);
+    apiFilters.rounds = Array.from(stageValues);
+    apiFilters.stage_slugs = Array.from(stageSlugs);
   }
 
   if (Object.keys(apiFilters).length > 0) {
@@ -687,9 +675,9 @@ export default function CandidateSearch() {
     clients: [],
     experience: { min: "", max: "" },
     jobRole: [],
+    stage: [],
     noticePeriod: { selected: [], minDays: "", maxDays: "" },
     dateCreated: { type: "", from: "", to: "" },
-    source: [],
   });
 
   // ── Search, sort, pagination ──
@@ -719,13 +707,13 @@ export default function CandidateSearch() {
     clients: [],
     experience: [],
     jobRole: [],
+    stage: STAGE_OPTIONS,
     noticePeriod: [
       { value: "1 Month", label: "1 Month" },
       { value: "2 Month", label: "2 Month" },
       { value: "3 Month", label: "3 Month" },
     ],
     dateCreated: [],
-    source: SOURCE_OPTIONS,
   });
 
   // Company logos for modal and filters
@@ -1038,9 +1026,10 @@ export default function CandidateSearch() {
     (window as any).__selectedCandidateName = c.name || "Candidate Profile";
     window.dispatchEvent(new CustomEvent("header-update"));
 
-    if (c.jobRole?.id) {
+    const effectiveJobId = c.jobRole?.id;
+    if (effectiveJobId) {
       apiClient
-        .get(`/jobs/applications/stages/?job_id=${c.jobRole.id}`)
+        .get(`/jobs/applications/stages/?job_id=${effectiveJobId}`)
         .then((res) => setCandidateStages(res.data || []))
         .catch(() => setCandidateStages([]));
     } else {
@@ -1048,11 +1037,20 @@ export default function CandidateSearch() {
     }
 
     try {
-      const query = c.jobRole?.id ? `?job_id=${c.jobRole.id}` : '';
+      const query = effectiveJobId ? `?job_id=${effectiveJobId}` : '';
       const res = await apiClient.get(`/candidates/${c.id}/${query}`);
       if (res.data) {
         const fullData = res.data;
         const candData = fullData.candidate || fullData;
+        const resolvedJobId = effectiveJobId || fullData.job?.id || fullData.job_id || fullData.application?.job || candData.job?.id || candData.job_id;
+
+        if (!effectiveJobId && resolvedJobId) {
+          apiClient
+            .get(`/jobs/applications/stages/?job_id=${resolvedJobId}`)
+            .then((stagesRes) => setCandidateStages(stagesRes.data || []))
+            .catch(() => {});
+        }
+
         const merged = {
           ...c,
           ...fullData,
@@ -1454,10 +1452,17 @@ export default function CandidateSearch() {
                       <td className="p-4 font-medium text-amber-500 text-nowrap">{c.noticePeriod || '—'}</td>
                       {/* STATUS */}
                       <td className="p-4 text-nowrap">
-                        <span className={`text-sm font-medium ${(c.status || 'Available') === 'Available' ? 'text-green-600' : 'text-red-500'
-                          }`}>
-                          {c.status || 'Available'}
-                        </span>
+                        <div className="flex flex-col">
+                          <span className={`text-sm font-medium ${(c.status || 'Available') === 'Available' ? 'text-green-600' : 'text-red-500'
+                            }`}>
+                            {c.status || 'Available'}
+                          </span>
+                          {((c as any).stage_name || (c as any).current_stage_name || (c as any).stage?.name || (c as any).current_stage?.name || (c as any).current_stage_in_job) && (
+                            <span className="text-[11px] text-[#0F47F2] font-medium mt-0.5">
+                              {String((c as any).stage_name || (c as any).current_stage_name || (c as any).stage?.name || (c as any).current_stage?.name || (c as any).current_stage_in_job)}
+                            </span>
+                          )}
+                        </div>
                       </td>
                       {/* ACTIONS */}
                       <td className="p-4 text-nowrap">

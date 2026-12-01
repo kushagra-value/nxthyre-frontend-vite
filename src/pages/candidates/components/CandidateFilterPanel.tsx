@@ -15,9 +15,9 @@ export type FilterCategoryOptions = {
   clients: FilterOption[];
   experience: FilterOption[];
   jobRole: FilterOption[];
+  stage: FilterOption[];
   noticePeriod: FilterOption[];
   dateCreated: FilterOption[];
-  source: FilterOption[];
 };
 
 export interface FiltersState {
@@ -25,9 +25,9 @@ export interface FiltersState {
   clients: string[];
   experience: { min: string; max: string };
   jobRole: string[];
+  stage: string[];
   noticePeriod: { selected: string[]; minDays: string; maxDays: string };
   dateCreated: { type: string; from: string; to: string };
-  source: string[];
 }
 
 interface FilterPanelProps {
@@ -46,9 +46,9 @@ const TABS: { key: TabKey; label: string }[] = [
   { key: "clients", label: "Clients" },
   { key: "experience", label: "Experience" },
   { key: "jobRole", label: "Job Role" },
+  { key: "stage", label: "Round / Stage" },
   { key: "noticePeriod", label: "Notice Period" },
   { key: "dateCreated", label: "Date Created" },
-  { key: "source", label: "Source" },
 ];
 
 export default function CandidateFilterPanel({
@@ -157,9 +157,9 @@ export default function CandidateFilterPanel({
       clients: [],
       experience: { min: "", max: "" },
       jobRole: [],
+      stage: [],
       noticePeriod: { selected: [], minDays: "", maxDays: "" },
       dateCreated: { type: "", from: "", to: "" },
-      source: [],
     });
   };
 
@@ -381,19 +381,6 @@ export default function CandidateFilterPanel({
       );
     }
 
-    if (activeTab === "source") {
-      return (
-        <div className="flex-1 flex flex-col p-6 bg-white">
-          <div className="flex justify-between items-center mb-6">
-            <h3 className="text-base font-semibold text-[#0F47F2]">
-              Candidates Sourced
-            </h3>
-          </div>
-          {renderListOptions()}
-        </div>
-      );
-    }
-
     // Default List rendering (Jobs, Locations, Clients)
     return (
       <div className="flex-1 flex flex-col p-6 bg-white">
@@ -407,7 +394,7 @@ export default function CandidateFilterPanel({
           <Search className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
           <input
             type="text"
-            placeholder={`Search ${activeTab === 'jobRole' ? 'by Job Id, Role' : ''}`}
+            placeholder={`Search ${activeTab === 'jobRole' ? 'by Job Id, Role' : activeTab === 'stage' ? 'by Round / Stage' : ''}`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full h-9 pl-9 pr-3 rounded-lg border border-gray-200 text-sm text-gray-700 focus:outline-none focus:border-[#0F47F2] focus:ring-1 focus:ring-[#0F47F2]/20 transition-all placeholder:text-gray-400"

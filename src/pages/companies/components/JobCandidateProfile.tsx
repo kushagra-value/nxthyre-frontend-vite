@@ -141,13 +141,31 @@ export default function JobCandidateProfile({
   const applicationId = candidate?.id;
 
   // NEW: Use current_stage_details from API (as requested)
-  const currentStageDetails = candidate?.current_stage_details || {};
+  const currentStageDetails =
+    candidate?.current_stage_details ||
+    cand?.current_stage_details ||
+    {};
   const currentStageName =
-    currentStageDetails.name || candidate.current_stage?.name || "--";
+    currentStageDetails.name ||
+    (typeof candidate?.current_stage === "object" ? candidate?.current_stage?.name : candidate?.current_stage) ||
+    (typeof cand?.current_stage === "object" ? cand?.current_stage?.name : cand?.current_stage) ||
+    candidate?.current_stage_name ||
+    cand?.current_stage_name ||
+    candidate?.current_stage_in_job ||
+    cand?.current_stage_in_job ||
+    candidate?.stage_name ||
+    cand?.stage_name ||
+    (typeof candidate?.stage === "object" ? candidate?.stage?.name : candidate?.stage) ||
+    (typeof cand?.stage === "object" ? cand?.stage?.name : cand?.stage) ||
+    "--";
+
   const currentStageSlug =
     currentStageDetails.slug ||
-    candidate.current_stage?.slug ||
-    candidate.stage_slug;
+    candidate?.current_stage?.slug ||
+    cand?.current_stage?.slug ||
+    candidate?.stage_slug ||
+    cand?.stage_slug ||
+    (currentStageName !== "--" ? currentStageName.toLowerCase().replace(/\s+/g, '-') : undefined);
 
   // Candidate data
   const fullName = cand.full_name || "--";
@@ -2509,10 +2527,12 @@ export default function JobCandidateProfile({
                       .filter((s) => s.slug !== "archives")
                       .map((stage, i, filteredStages) => {
                         const currentStageIndex = stages.findIndex(
-                          (s) => s.slug === currentStageSlug,
+                          (s) =>
+                            (currentStageSlug && s.slug === currentStageSlug) ||
+                            (currentStageName !== "--" && s.name?.toLowerCase() === currentStageName?.toLowerCase()),
                         );
-                        const isCompleted = i < currentStageIndex;
-                        const isActive = i === currentStageIndex;
+                        const isCompleted = currentStageIndex >= 0 && i < currentStageIndex;
+                        const isActive = currentStageIndex >= 0 && i === currentStageIndex;
 
                         return (
                           <div key={stage.id} className="flex items-start gap-3.5 relative pb-6 last:pb-0">
