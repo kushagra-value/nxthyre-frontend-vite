@@ -361,44 +361,6 @@ export const CandidateList: React.FC<CandidateListProps> = ({
     </div>
   );
 
-  // ── Empty state: No company or job selected ──
-  if (!hasSelectedJob) {
-    return (
-      <div className="flex flex-col font-sans">
-        <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.03)] flex flex-col items-center justify-center min-h-[380px] p-8 text-center">
-          <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-[#0F47F2] mb-3">
-            <Search className="w-6 h-6" />
-          </div>
-          <h3 className="text-base font-semibold text-gray-800">
-            Select Company and Job
-          </h3>
-          <p className="text-xs text-gray-500 mt-1 max-w-sm">
-            Please select a company and active job from the selectors above to view candidate screening queue.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  // ── Not fetched yet: Ready to search candidates ──
-  if (!hasFetched && !isLoading) {
-    return (
-      <div className="flex flex-col font-sans">
-        <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.03)] flex flex-col items-center justify-center min-h-[380px] p-8 text-center">
-          <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-[#0F47F2] mb-3">
-            <Search className="w-6 h-6" />
-          </div>
-          <h3 className="text-base font-semibold text-gray-800">
-            Ready to Screen Candidates
-          </h3>
-          <p className="text-xs text-gray-500 mt-1 max-w-sm">
-            Click &ldquo;Search Candidates&rdquo; to load the candidate queue for this job.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   // ── Loading state: Floating skeleton cards ──
   if (isLoading) {
     return (
@@ -407,7 +369,7 @@ export const CandidateList: React.FC<CandidateListProps> = ({
           <div className="min-w-[1060px]">
             {/* Skeleton Headers */}
             <div
-              className="grid items-center px-6  text-[12px] font-semibold text-[#374151] uppercase tracking-wider "
+              className="grid items-center px-6 py-2.5 text-[12px] font-semibold text-[#374151] uppercase tracking-wider"
               style={{ gridTemplateColumns: gridTemplate, gap: "16px" }}
             >
               <span>CANDIDATE</span>
@@ -428,31 +390,74 @@ export const CandidateList: React.FC<CandidateListProps> = ({
                 <div
                   key={i}
                   className="grid items-center px-6 py-3 bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.02)] animate-pulse"
-                  style={{ gridTemplateColumns: gridTemplate, gap: "16px", minHeight: "78px" }}
+                  style={{
+                    gridTemplateColumns: gridTemplate,
+                    gap: "16px",
+                    minHeight: "78px",
+                    animationDelay: `${i * 75}ms`,
+                  }}
                 >
-                  <div className="flex flex-col gap-1.5">
-                    <div className="w-32 h-3.5 bg-gray-200 rounded" />
-                    <div className="w-44 h-2.5 bg-gray-100 rounded" />
+                  <div className="flex flex-col gap-2">
+                    <div className="w-36 h-3.5 bg-gray-200/90 rounded-md" />
+                    <div className="w-48 h-2.5 bg-gray-100 rounded-md" />
                   </div>
-                  <div className="w-6 h-3 bg-gray-200 rounded" />
-                  <div className="w-12 h-3 bg-gray-200 rounded" />
-                  <div className="w-12 h-3 bg-gray-200 rounded" />
-                  <div className="w-10 h-3 bg-gray-200 rounded" />
-                  <div className="w-16 h-3 bg-gray-200 rounded" />
-                  <div className="w-24 h-3 bg-gray-200 rounded" />
-                  <div className="w-14 h-3 bg-gray-200 rounded" />
+                  <div className="w-8 h-3 bg-gray-200/90 rounded-md" />
+                  <div className="w-12 h-3 bg-gray-200/90 rounded-md" />
+                  <div className="w-12 h-3 bg-gray-200/90 rounded-md" />
+                  <div className="w-10 h-3 bg-gray-200/90 rounded-md" />
+                  <div className="w-16 h-3 bg-gray-200/90 rounded-md" />
+                  <div className="w-24 h-3 bg-gray-200/90 rounded-md" />
+                  <div className="w-14 h-3 bg-gray-200/90 rounded-md" />
                   <div className="flex gap-1.5">
-                    <div className="w-8 h-8 rounded-full bg-gray-200" />
-                    <div className="w-8 h-8 rounded-full bg-gray-200" />
+                    <div className="w-8 h-8 rounded-full bg-gray-200/90" />
+                    <div className="w-8 h-8 rounded-full bg-gray-200/90" />
                   </div>
                   <div className="flex items-center justify-end gap-2 pr-2">
-                    <div className="w-9 h-9 rounded-xl bg-gray-200" />
-                    <div className="w-9 h-9 rounded-xl bg-gray-200" />
+                    <div className="w-9 h-9 rounded-xl bg-gray-200/90" />
+                    <div className="w-9 h-9 rounded-xl bg-gray-200/90" />
                   </div>
                 </div>
               ))}
             </div>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ── Empty state: No company or job selected ──
+  if (!hasSelectedJob) {
+    return (
+      <div className="flex flex-col font-sans">
+        <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.03)] flex flex-col items-center justify-center min-h-[380px] p-8 text-center">
+          <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-[#0F47F2] mb-3">
+            <Search className="w-6 h-6" />
+          </div>
+          <h3 className="text-base font-semibold text-gray-800">
+            Select Company and Job
+          </h3>
+          <p className="text-xs text-gray-500 mt-1 max-w-sm">
+            Please select a company and active job from the selectors above to view candidate screening queue.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  // ── Not fetched yet: Ready to search candidates ──
+  if (!hasFetched) {
+    return (
+      <div className="flex flex-col font-sans">
+        <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_3px_rgba(0,0,0,0.03)] flex flex-col items-center justify-center min-h-[380px] p-8 text-center">
+          <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-[#0F47F2] mb-3">
+            <Search className="w-6 h-6" />
+          </div>
+          <h3 className="text-base font-semibold text-gray-800">
+            Ready to Screen Candidates
+          </h3>
+          <p className="text-xs text-gray-500 mt-1 max-w-sm">
+            Click &ldquo;Search Candidates&rdquo; to load the candidate queue for this job.
+          </p>
         </div>
       </div>
     );

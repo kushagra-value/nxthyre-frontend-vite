@@ -26,6 +26,7 @@ interface CallToolbarProps {
   onOpenKanban?: () => void;
   activeFilterCount: number;
   isLoadingCandidates: boolean;
+  isLoadingCompanies?: boolean;
   isLoadingJobs?: boolean;
   selectedScoreRange?: string | null;
   onSelectScoreRange?: (range: string | null) => void;
@@ -49,6 +50,7 @@ export const CallToolbar: React.FC<CallToolbarProps> = ({
   onOpenKanban,
   activeFilterCount,
   isLoadingCandidates,
+  isLoadingCompanies = false,
   isLoadingJobs,
   selectedScoreRange,
   onSelectScoreRange,
@@ -123,39 +125,46 @@ export const CallToolbar: React.FC<CallToolbarProps> = ({
       <div className="flex flex-wrap items-center gap-3">
         {/* Company Dropdown with Search & Logo */}
         <div className="relative" ref={companyDropdownRef}>
-          <button
-            type="button"
-            onClick={() => {
-              setIsJobDropdownOpen(false);
-              setIsCompanyDropdownOpen((prev) => {
-                const next = !prev;
-                if (next) {
-                  setTimeout(() => companySearchInputRef.current?.focus(), 50);
-                } else {
-                  setCompanySearchQuery("");
-                }
-                return next;
-              });
-            }}
-            className="h-10 flex items-center justify-between gap-2 px-3 bg-white border border-[#D1D5DB] hover:border-gray-400 rounded-xl text-sm font-normal text-[#374151] transition cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.02)] min-w-[150px] max-w-[220px]"
-          >
-            <div className="flex items-center gap-2 truncate min-w-0">
-              {selectedCompany ? (
-                <>
-                  <CompanyLogo name={selectedCompany.name} sizeClassName="w-5 h-5" />
-                  <span className="truncate text-sm font-medium text-[#111827]">
-                    {selectedCompany.name}
-                  </span>
-                </>
-              ) : (
-                <span className="text-sm text-gray-400 font-normal">Select Company</span>
-              )}
+          {isLoadingCompanies ? (
+            <div className="h-10 flex items-center gap-2 px-3 bg-gray-50 border border-[#D1D5DB] rounded-xl text-sm font-normal text-gray-500 shadow-[0_1px_2px_rgba(0,0,0,0.02)] min-w-[175px] select-none">
+              <Loader2 className="w-3.5 h-3.5 text-[#0F47F2] animate-spin shrink-0" />
+              <span className="text-gray-500 font-medium truncate">Loading workspaces...</span>
             </div>
-            <ChevronDown
-              className={`w-4 h-4 text-gray-400 shrink-0 transition-transform ${isCompanyDropdownOpen ? "rotate-180" : ""
-                }`}
-            />
-          </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setIsJobDropdownOpen(false);
+                setIsCompanyDropdownOpen((prev) => {
+                  const next = !prev;
+                  if (next) {
+                    setTimeout(() => companySearchInputRef.current?.focus(), 50);
+                  } else {
+                    setCompanySearchQuery("");
+                  }
+                  return next;
+                });
+              }}
+              className="h-10 flex items-center justify-between gap-2 px-3 bg-white border border-[#D1D5DB] hover:border-gray-400 rounded-xl text-sm font-normal text-[#374151] transition cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.02)] min-w-[150px] max-w-[220px]"
+            >
+              <div className="flex items-center gap-2 truncate min-w-0">
+                {selectedCompany ? (
+                  <>
+                    <CompanyLogo name={selectedCompany.name} sizeClassName="w-5 h-5" />
+                    <span className="truncate text-sm font-medium text-[#111827]">
+                      {selectedCompany.name}
+                    </span>
+                  </>
+                ) : (
+                  <span className="text-sm text-gray-400 font-normal">Select Company</span>
+                )}
+              </div>
+              <ChevronDown
+                className={`w-4 h-4 text-gray-400 shrink-0 transition-transform ${isCompanyDropdownOpen ? "rotate-180" : ""
+                  }`}
+              />
+            </button>
+          )}
 
           {/* Searchable Dropdown Menu */}
           {isCompanyDropdownOpen && (

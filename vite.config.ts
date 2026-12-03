@@ -11,6 +11,7 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: 'https://nxthyre-server-staging-863630644667.asia-south1.run.app',
+        // target: 'http://127.0.0.1:8000',
         changeOrigin: true,
         secure: false,
       },

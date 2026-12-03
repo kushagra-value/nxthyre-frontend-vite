@@ -914,81 +914,6 @@ export const CallPage: React.FC = () => {
     }
   };
 
-  // Initial Loading Screen
-  if (isInitialLoading) {
-    return (
-      <div className="flex-1 flex flex-col overflow-y-auto bg-[#F4F5F7]">
-        <div className="px-6 lg:px-8 pt-6 pb-2">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <div
-                key={i}
-                className="h-[88px] bg-white rounded-2xl border border-gray-100 shadow-xs animate-pulse p-5 flex flex-col justify-between"
-              >
-                <div className="w-20 h-3 bg-gray-200 rounded" />
-                <div className="w-24 h-7 bg-gray-200 rounded mt-2" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="w-full bg-white border-y border-[#E5E7EB] px-6 lg:px-8 py-3.5 my-1">
-          <div className="flex items-center justify-between gap-3 font-sans">
-            <div className="flex items-center gap-3">
-              <div className="w-44 h-10 bg-white rounded-xl border border-gray-100 animate-pulse" />
-              <div className="w-60 h-10 bg-white rounded-xl border border-gray-100 animate-pulse" />
-              <div className="w-36 h-10 bg-blue-100/60 rounded-xl animate-pulse" />
-              <div className="w-36 h-10 bg-white rounded-xl border border-gray-100 animate-pulse" />
-            </div>
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 bg-white rounded-xl border border-gray-100 animate-pulse" />
-              <div className="w-10 h-10 bg-white rounded-xl border border-gray-100 animate-pulse" />
-              <div className="w-24 h-10 bg-white rounded-xl border border-gray-100 animate-pulse" />
-            </div>
-          </div>
-        </div>
-
-        <div className="px-6 lg:px-8 py-4 flex-1 flex flex-col gap-3">
-          <div className="flex items-center justify-center py-1 gap-2 text-xs text-gray-400 font-medium">
-            <Loader2 className="w-3.5 h-3.5 text-[#0F47F2] animate-spin" />
-            <span>Loading workspaces, jobs, and candidates...</span>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-xs overflow-hidden mx-6 lg:mx-8">
-          <div className="h-11 bg-white border-b border-[#F0F2F5] px-6 flex items-center">
-            <div className="w-full h-3 bg-gray-100 rounded" />
-          </div>
-          <div className="divide-y divide-[#F0F2F5]">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div
-                key={i}
-                className="px-6 py-4 h-[76px] flex items-center justify-between animate-pulse"
-              >
-                <div className="flex flex-col gap-1.5 w-48">
-                  <div className="w-32 h-3.5 bg-gray-200 rounded" />
-                  <div className="w-24 h-2.5 bg-gray-100 rounded" />
-                </div>
-                <div className="w-6 h-3 bg-gray-200 rounded" />
-                <div className="w-12 h-3 bg-gray-200 rounded" />
-                <div className="w-12 h-3 bg-gray-200 rounded" />
-                <div className="w-10 h-3 bg-gray-200 rounded" />
-                <div className="w-16 h-3 bg-gray-200 rounded" />
-                <div className="w-24 h-3 bg-gray-200 rounded" />
-                <div className="w-14 h-3 bg-gray-200 rounded" />
-                <div className="w-8 h-8 rounded-full bg-gray-200" />
-                <div className="flex gap-2">
-                  <div className="w-9 h-9 rounded-xl bg-gray-200" />
-                  <div className="w-9 h-9 rounded-xl bg-gray-200" />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   // Display JobCandidateProfile if candidate is selected
   if (selectedCandidate) {
     return (
@@ -1020,7 +945,7 @@ export const CallPage: React.FC = () => {
     <div className="flex-1 flex flex-col overflow-y-auto bg-[#F4F5F7] custom-scrollbar">
       {/* ── Call Statistics Cards ── */}
       <div className="px-6 lg:px-8 pt-6 pb-2">
-        <CallStats stats={callStats} isLoading={isLoadingStats} />
+        <CallStats stats={callStats} isLoading={isLoadingStats || isInitialLoading} />
       </div>
 
       {/* ── Company / Job Selectors & Action Buttons (Full-Width White Band) ── */}
@@ -1039,6 +964,7 @@ export const CallPage: React.FC = () => {
           onOpenKanban={handleOpenKanban}
           activeFilterCount={activeFilterCount}
           isLoadingCandidates={isLoadingCandidates}
+          isLoadingCompanies={isInitialLoading}
           isLoadingJobs={isLoadingJobs}
           selectedScoreRange={selectedScoreRange}
           onSelectScoreRange={(range) => {
@@ -1064,7 +990,7 @@ export const CallPage: React.FC = () => {
             <div className="p-4 bg-[#F4F5F7]">
               <CandidateList
                 candidates={displayCandidates}
-                isLoading={isLoadingCandidates}
+                isLoading={isInitialLoading || isLoadingCandidates}
                 hasSelectedJob={Boolean(selectedJobId)}
                 hasFetched={hasFetched}
                 jobId={selectedJobId}

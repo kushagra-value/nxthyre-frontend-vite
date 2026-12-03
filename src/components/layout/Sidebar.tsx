@@ -76,13 +76,13 @@ const LogoutIcon = ({ active }: { active: boolean }) => (
   />
 );
 
-const SettingsIcon = ({ active }: { active: boolean }) => (
-  <SettingsReactIcon
-    size={20}
-    color={active ? '#0F47F2' : '#4B5563'}
-    strokeWidth={active ? 2.2 : 2}
-  />
-);
+// const SettingsIcon = ({ active }: { active: boolean }) => (
+//   <SettingsReactIcon
+//     size={20}
+//     color={active ? '#0F47F2' : '#4B5563'}
+//     strokeWidth={active ? 2.2 : 2}
+//   />
+// );
 
 /* ─── nxthyre Logo (Expanded) ─── */
 const LogoExpanded = () => (
@@ -188,7 +188,7 @@ export default function Sidebar({ currentPage, onNavigate }: SidebarProps) {
 
   const bottomItems: MenuItem[] = [
     { id: 'candidatePool', label: 'Help', icon: HelpIcon },
-    { id: 'settings', label: 'Settings', icon: SettingsIcon },
+    // { id: 'settings', label: 'Settings', icon: SettingsIcon },
     { id: 'logout', label: 'Logout', icon: LogoutIcon },
   ];
 
